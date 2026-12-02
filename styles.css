@@ -501,11 +501,13 @@ body::after { position: fixed; top: 0; right: 0; left: 0; z-index: 30; height: 2
 @media (max-width: 700px) { .printing-project-media { grid-template-columns: minmax(0, 1fr) 60px; } }
 
 /* Compact research and engineering gallery. */
-.energy-project-media { order: 0; min-width: 0; display: grid; gap: 12px; }
-.energy-project-media .energy-gallery-label { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--purple-700); }
-.energy-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.energy-project .car-project-content { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
+.energy-project-media { order: 0; min-width: 0; display: grid; gap: 8px; }
+.energy-project-media .energy-gallery-label { margin: 0 0 4px; font-size: 11px; font-weight: 700; color: var(--purple-700); }
+.energy-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .energy-photo-grid figure { margin: 0; min-width: 0; }
 .energy-photo-grid a { display: block; border-radius: 9px; }
 .energy-photo-grid a:focus-visible { outline: 2px solid var(--purple-700); outline-offset: 3px; }
-.energy-photo-grid img { display: block; width: 100%; height: 92px; object-fit: contain; border: 1px solid var(--line); border-radius: 9px; background: var(--purple-50); }
-.energy-photo-grid figcaption { margin-top: 4px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.energy-photo-grid img { display: block; width: 100%; height: 68px; object-fit: contain; border: 1px solid var(--line); border-radius: 7px; background: var(--purple-50); }
+.energy-photo-grid figcaption { margin-top: 3px; font-size: 10px; line-height: 1.3; color: var(--muted); }
+@media (max-width: 700px) { .energy-project .car-project-content { grid-template-columns: 1fr; gap: 10px; } }
