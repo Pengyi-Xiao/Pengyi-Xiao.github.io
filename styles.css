@@ -483,3 +483,8 @@ body::after { position: fixed; top: 0; right: 0; left: 0; z-index: 30; height: 2
   .car-project-media { grid-template-columns: minmax(0, 1fr) 60px; justify-content: start; }
   .car-project-media img { height: 60px; }
 }
+
+/* Three compact photos beside the butterfly demonstration. */
+.butterfly-project-media { grid-template-rows: repeat(3, auto); }
+.butterfly-project-media figure:nth-child(3) { grid-column: 2; grid-row: 3; }
+.butterfly-project-media .car-project-video { grid-row: 1 / 4; }
