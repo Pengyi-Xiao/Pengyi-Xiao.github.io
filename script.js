@@ -27,6 +27,10 @@ const activatePage = (name, { updateHash = false, scrollTop = false } = {}) => {
   if (!panel) return;
   activePanel = panel;
   pagePanels.forEach((candidate) => { candidate.hidden = candidate !== panel; });
+  panel.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+    image.loading = "eager";
+    if (image.decode) image.decode().catch(() => {});
+  });
   pageTabs.forEach((tab) => {
     const active = tab.dataset.page === panel.dataset.pagePanel;
     tab.setAttribute("aria-selected", String(active));
@@ -87,6 +91,20 @@ if (newsToggle && newsList) {
     if (newsLabel) newsLabel.textContent = expanded ? "Show all news" : "Collapse news";
   });
 }
+
+document.querySelectorAll(".car-project-video").forEach((figure) => {
+  const video = figure.querySelector("video");
+  const playButton = figure.querySelector(".video-play-button");
+  if (!video || !playButton) return;
+  playButton.addEventListener("click", () => {
+    video.controls = true;
+    video.play().catch(() => {
+      video.load();
+      video.play().catch(() => {});
+    });
+  });
+  video.addEventListener("playing", () => figure.classList.add("has-played"), { once: true });
+});
 
 const waveCanvas = document.getElementById("particle-wave");
 if (waveCanvas) {
@@ -176,6 +194,8 @@ const openQr = (trigger, source = "click") => {
   if (!item) return;
   clearTimeout(qrCloseTimer);
   qrImage.src = item.src;
+  qrImage.loading = "eager";
+  qrImage.decoding = "async";
   qrImage.alt = item.alt;
   qrLink.href = item.src;
   qrName.textContent = item.label;
