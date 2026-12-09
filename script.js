@@ -73,58 +73,8 @@ pageTabs.forEach((tab, index) => {
 window.addEventListener("hashchange", routeFromHash);
 routeFromHash();
 
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) revealObserver.unobserve(entry.target), entry.target.classList.add("is-visible");
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
-} else {
-  document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
-}
-
 const firstSectionLink = activePanel?.querySelector(".section-nav a");
 setActiveLink(location.hash ? location.hash.slice(1) : firstSectionLink?.hash.slice(1));
-
-// Lightweight spatial polish for desktop pointers; touch devices remain still and clean.
-const canUsePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
-if (canUsePointer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const glow = document.createElement("div");
-  glow.className = "pointer-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.append(glow);
-  let pointerFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
-  const interactiveCards = [...document.querySelectorAll(".page-panel > section, .publication-card, .experience-item, .project-item, .study-item")];
-  const paintPointer = () => {
-    pointerFrame = 0;
-    glow.style.left = `${pointerX}px`;
-    glow.style.top = `${pointerY}px`;
-    interactiveCards.forEach((card) => {
-      const rect = card.getBoundingClientRect();
-      if (pointerX >= rect.left && pointerX <= rect.right && pointerY >= rect.top && pointerY <= rect.bottom) {
-        card.style.setProperty("--spot-x", `${pointerX - rect.left}px`);
-        card.style.setProperty("--spot-y", `${pointerY - rect.top}px`);
-      }
-    });
-  };
-  window.addEventListener("pointermove", (event) => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    document.body.classList.add("has-pointer");
-    if (!pointerFrame) pointerFrame = requestAnimationFrame(paintPointer);
-  }, { passive: true });
-  window.addEventListener("pointerleave", () => document.body.classList.remove("has-pointer"));
-}
-
-const updateScrollProgress = () => {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  document.documentElement.style.setProperty("--scroll-progress", max > 0 ? `${window.scrollY / max}` : "0");
-};
-updateScrollProgress();
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
 
 const newsToggle = document.querySelector(".news-toggle");
 const newsList = document.getElementById("news-list");
@@ -141,11 +91,8 @@ if (newsToggle && newsList) {
 const waveCanvas = document.getElementById("particle-wave");
 if (waveCanvas) {
   const context = waveCanvas.getContext("2d", { alpha: true });
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let waveWidth = 0;
   let waveHeight = 0;
-  let waveFrame = 0;
-  let lastWavePaint = 0;
 
   const sizeWave = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -156,10 +103,10 @@ if (waveCanvas) {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   };
 
-  const paintWaveLayer = (time, options) => {
+  const paintWaveLayer = (options) => {
     const mobile = waveWidth < 680;
-    const columnGap = mobile ? 22 : 17;
-    const rows = mobile ? 13 : 19;
+    const columnGap = mobile ? 29 : 25;
+    const rows = mobile ? 9 : 13;
     const columns = Math.ceil(waveWidth / columnGap) + 5;
     const scrollPhase = window.scrollY * .0015;
 
@@ -168,9 +115,9 @@ if (waveCanvas) {
       const perspective = .7 + depth * .72;
       const baseY = waveHeight * options.anchor + row * (mobile ? 11 : 13) * perspective;
       for (let column = -2; column < columns; column += 1) {
-        const x = column * columnGap + Math.sin(row * .58 + time * .00022) * 15;
-        const broadWave = Math.sin(x * .0051 + time * options.speed + row * .38 + scrollPhase) * options.amplitude;
-        const fineWave = Math.cos(x * .009 - time * .00019 + row * .64) * options.amplitude * .28;
+        const x = column * columnGap + Math.sin(row * .58) * 10;
+        const broadWave = Math.sin(x * .0051 + row * .38 + scrollPhase) * options.amplitude;
+        const fineWave = Math.cos(x * .009 + row * .64) * options.amplitude * .28;
         const y = baseY + (broadWave + fineWave) * (1 - depth * .2);
         const edgeFade = Math.min(1, Math.max(0, x / 90), Math.max(0, (waveWidth - x) / 90));
         const radius = (.85 + depth * .72) * options.scale;
@@ -182,34 +129,20 @@ if (waveCanvas) {
     }
   };
 
-  const paintWave = (time = 0) => {
+  const paintWave = () => {
     context.clearRect(0, 0, waveWidth, waveHeight);
     context.fillStyle = "#8b5cf6";
-    paintWaveLayer(time, { anchor: .52, amplitude: 48, speed: .00034, alpha: .4, scale: 1.05 });
+    paintWaveLayer({ anchor: .52, amplitude: 48, alpha: .4, scale: 1.05 });
     context.fillStyle = "#6d28d9";
-    paintWaveLayer(time + 1450, { anchor: .63, amplitude: 62, speed: -.00029, alpha: .76, scale: 1.38 });
-  };
-
-  const animateWave = (time) => {
-    if (time - lastWavePaint > 32) {
-      paintWave(time);
-      lastWavePaint = time;
-    }
-    waveFrame = requestAnimationFrame(animateWave);
+    paintWaveLayer({ anchor: .63, amplitude: 62, alpha: .76, scale: 1.38 });
   };
 
   sizeWave();
   paintWave();
-  if (!reduceMotion) waveFrame = requestAnimationFrame(animateWave);
   window.addEventListener("resize", () => {
     sizeWave();
-    paintWave(lastWavePaint);
+    paintWave();
   }, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (reduceMotion) return;
-    if (document.hidden) cancelAnimationFrame(waveFrame);
-    else waveFrame = requestAnimationFrame(animateWave);
-  });
 }
 
 const qrWrapper = document.querySelector(".social-shortcuts");
