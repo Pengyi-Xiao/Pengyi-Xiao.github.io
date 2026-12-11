@@ -233,6 +233,7 @@ strong { font-weight: 700; }
 .publication-figure svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--purple-600); }
 .publication-card { display: grid; grid-template-columns: minmax(220px, 38%) minmax(0, 1fr); gap: 24px; align-items: center; padding: 18px; background: rgba(255, 255, 255, .58); border: 1px solid rgba(232, 229, 236, .92); border-radius: 20px; box-shadow: 0 10px 28px rgba(59, 7, 100, .045); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .subsection .publication-card + .publication-card { margin-top: 14px; }
+.publication-card.publication-text-only { grid-template-columns: minmax(0, 1fr); }
 .publication-card:hover { transform: translateY(-3px); border-color: var(--purple-200); box-shadow: 0 16px 34px rgba(59, 7, 100, .09); }
 .publication-card .publication-figure { margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent; }
 .publication-card .publication-figure.is-static { cursor: default; }
