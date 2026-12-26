@@ -5,9 +5,16 @@ const $$=q=>Array.from(document.querySelectorAll(q));
 $('#year').textContent=new Date().getFullYear();
 const compact=matchMedia('(max-width: 960px)');
 const tabs=$$('.page-nav button'), indexes=$$('.section-nav'), panels=$$('.page-panel');
-const menu=$('.menu-switch'), qrSwitch=$('.qr-switch');
+const menu=$('.menu-switch');
 const showMenu=open=>menu.setAttribute('aria-expanded',String(open));
+const networks=$('.networks');
+function placeNetworks(){
+  const onMobileIntro=compact.matches && document.body.dataset.page==='about';
+  if(onMobileIntro)$('#mobile-networks').append(networks);
+  else $('#local-index').before(networks);
+}
 const placeIndex=()=>{
+  placeNetworks();
   const dest=$(compact.matches?'#mobile-index':'#local-index');
   indexes.forEach(nav=>dest.append(nav));
   $('.page-nav').setAttribute('aria-orientation',compact.matches?'vertical':'horizontal');
@@ -38,11 +45,12 @@ addEventListener('scroll',()=>{
 },{passive:true});
 function route(){
   const id=location.hash.slice(1);
-  const target=document.getElementById(id);
+  const target=document.getElementById(id==='under-review'?'manuscripts':id);
   const panel=target?.closest('.page-panel')||panels.find(p=>p.dataset.pagePanel===id)||
     (id==='main-content'?$('.page-panel:not([hidden])'):panels[0]);
   const page=panel.dataset.pagePanel;
   document.body.dataset.page=page;
+  placeNetworks();
   $('footer a').href='#'+page;
   for(const el of panels){
     el.hidden=el!==panel;
@@ -111,11 +119,6 @@ for(const figure of $$('.car-project-video')){
  });
  video.addEventListener('ended',()=>{video.controls=false;figure.classList.remove('has-played')});
 }
-qrSwitch.addEventListener('click',()=>{
- const open=$('#qr-group').classList.toggle('is-open');
- qrSwitch.setAttribute('aria-expanded',String(open));
-});
-
 const qrWrapper = document.querySelector(".social-shortcuts");
 const qrPopover = document.getElementById("social-qr-popover");
 const qrImage = document.getElementById("social-qr-image");
@@ -197,9 +200,6 @@ document.addEventListener('keydown',event=>{
  }else if(menu.getAttribute('aria-expanded')==='true'){
     showMenu(false);
     menu.focus();
- }else if(qrSwitch.getAttribute('aria-expanded')==='true'){
-    qrSwitch.click();
-    qrSwitch.focus();
  }
 });
 
