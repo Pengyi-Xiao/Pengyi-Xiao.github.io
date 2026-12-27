@@ -6,7 +6,7 @@
   <meta name="description" content="Pengyi Xiao - Academic Curriculum Vitae">
   <meta name="theme-color" content="#6d28d9">
   <title>Pengyi Xiao | Academic Curriculum Vitae</title>
-  <link rel="stylesheet" href="styles.css?v=8c8f7b23b6">
+  <link rel="stylesheet" href="styles.css?v=fc5c0d6e4e">
   <link rel="stylesheet" href="skills.css?v=da47cd2748">
 </head>
 <body>
@@ -71,7 +71,7 @@
           <a href="#research-experience">Research Experience</a><a href="#internship-experience">Internship</a><a href="#projects">Projects</a>
         </nav>
 <nav class="section-nav" data-index="outputs" hidden aria-label="Publications and open-source sections">
-          <a href="#publications">Publications</a><a href="#under-review">Under Review</a><a href="#works-in-progress">Works in Progress</a><a href="#open-source">Open-Source Contributions</a>
+          <a href="#publications">Publications</a><a href="#preprints">Preprints</a><a href="#under-review">Under Review</a><a href="#works-in-progress">Works in Progress</a><a href="#open-source">Open-Source Contributions</a>
         </nav>
 <nav class="section-nav" data-index="honours" hidden aria-label="Honours and leadership sections">
           <a href="#honors">Awards and Honours</a><a href="#leadership">Student Leadership</a>
@@ -100,6 +100,8 @@
           </button>
         </div>
         <div class="news-list is-collapsed" id="news-list">
+          <article class="news-item"><time datetime="2026-12-24">Dec. 24, 2026</time><div><strong><a href="#review-framework">Our review of world models for autonomous driving is on arXiv<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></strong><p>How far ahead can a world model predict before its errors affect driving decisions?</p></div></article>
+          <article class="news-item"><time datetime="2026-12-21">Dec. 21, 2026</time><div><strong><a href="#autorsi">AutoRSI is on arXiv<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></strong><p>We show how a driving planner can learn from its own decisions without collecting new driving logs.</p></div></article>
           <article class="news-item"><time datetime="2026-11-20">Nov. 20, 2026</time><div><strong><a href="#demeter">Completed the CUMTB Undergraduate Research and Innovation Project<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></strong><p>Concluded the “Eye of Demeter” project, exploring world-model-informed environmental prediction and energy-efficient ventilation for agricultural facilities.</p></div></article>
           <article class="news-item"><time datetime="2026-11-16">Nov. 16, 2026</time><div><strong><a href="#auto-jepa">Submitted Auto-JEPA to CVPR 2027<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></strong><p>Co-authored research on a latent world model of continuous intent for end-to-end autonomous driving.</p></div></article>
           <article class="news-item"><time datetime="2026-09">Sep. 2026</time><div><strong><a href="#jepa-uq">Submitted JEPA-UQ to ICLR 2027<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></strong><p>Co-authored research on measuring uncertainty in latent world-model rollouts.</p></div></article>
@@ -489,11 +491,31 @@
           </article>
         </div>
         <div class="subsection">
-          <h3 id="under-review" class="subsection-title">Under Review</h3>
+          <h3 id="preprints" class="subsection-title">Preprints</h3>
           <article id="review-framework" class="publication-card">
-            <div class="publication-figure is-static"><img srcset="assets/world-models-review-framework.webp 1x" src="assets/world-models-review-framework.png" alt="Analytical framework for driving world models, including rollout and representation dimensions" width="783" height="440" loading="lazy"><span>Review framework</span></div>
-            <div class="publication-copy"><p class="pub-kicker">Under review · Nature Reviews Electrical Engineering</p><h3>World models for autonomous driving: capabilities, evidence and deployment</h3><p class="pub-authors">Zhengxian Chen, <strong>Pengyi Xiao</strong>, Boqi Li, Jiwei Yang, Lechen Hu, Jiapeng Li, Qizhang Wu, Yikai Zhang, Yanbiao Ma, Xiaoshuai Hao, Chaosheng Huang.</p><p class="pub-description">Reviews representation, rollout mechanisms, system roles, and evaluation of autonomous-driving world models.</p><p class="pub-status">Second author · Under review</p></div>
+            <a class="publication-figure" href="assets/world-models-review-fig1.jpg" target="_blank" rel="noopener"><img src="assets/world-models-review-fig1.jpg" alt="Figure 1 from the review, showing how driving world models represent future states, roll them forward and support driving tasks" width="1900" height="2294" loading="lazy" decoding="async"><span>Driving world models · Fig. 1 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            <div class="publication-copy">
+              <p class="pub-kicker">Dec. 24, 2026 · Review preprint · Second author</p>
+              <h3>Applications of world models in autonomous driving</h3>
+              <p class="pub-authors">Zhengxian Chen, <strong>Pengyi Xiao</strong>, Boqi Li, Jiwei Yang, Lechen Hu, Wenfeng Guo, Jiapeng Li, Qizhang Wu, Yikai Zhang, Yanbiao Ma, Xiaoshuai Hao, Xiaoxi Hu, Chaosheng Huang.</p>
+              <p class="pub-description">We examine how world models predict traffic scenes and how long their predictions remain useful for simulation and planning.</p>
+              <p class="pub-status">Submitted to <em>Nature Reviews Electrical Engineering</em></p>
+              <p class="pub-status preprint-links"><a class="pub-link" href="https://arxiv.org/abs/2612.40879" target="_blank" rel="noopener">arXiv:2612.40879 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a> <a class="pub-link" href="https://pengyi-xiao.github.io/Applications-of-World-Models-in-Autonomous-Driving/" target="_blank" rel="noopener">Project page <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a> <a class="pub-link" href="https://github.com/thu-vinlab/Awesome-Autonomous-Driving-World-Model" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></p>
+            </div>
           </article>
+          <article id="autorsi" class="publication-card">
+            <a class="publication-figure" href="assets/autorsi-architecture.png" target="_blank" rel="noopener"><img src="assets/autorsi-architecture.png" alt="AutoRSI retrieves driving trajectories, searches for new plans and scores candidates using feedback from simulation" width="825" height="429" loading="lazy" decoding="async"><span>AutoRSI architecture · Fig. 2 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a>
+            <div class="publication-copy">
+              <p class="pub-kicker">Dec. 21, 2026 · Preprint · Third author</p>
+              <h3>AutoRSI: Recursive Self-Improvement for End-to-End Autonomous Driving</h3>
+              <p class="pub-authors">Jiwei Yang, Zhengxian Chen, <strong>Pengyi Xiao</strong>, Chaosheng Huang, Jun Li.</p>
+              <p class="pub-description">AutoRSI retrieves trajectories verified in simulation to guide each new search. It learns from past mistakes when ranking candidate plans.</p>
+              <p class="pub-status preprint-links"><a class="pub-link" href="https://arxiv.org/abs/2612.34776" target="_blank" rel="noopener">arXiv:2612.34776 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></p>
+            </div>
+          </article>
+        </div>
+        <div class="subsection">
+          <h3 id="under-review" class="subsection-title">Under Review</h3>
           <article id="battery-forecasting" class="publication-card publication-text-only"><div class="publication-copy"><p class="pub-kicker">Under review</p><h3>Short-Horizon Probabilistic Forecasting of Rack-Level Cell Voltage Dispersion in Battery Energy Storage Systems Using Asynchronous Field Data: A Retrospective Single-Site Study</h3><p class="pub-status">First author · Under review</p></div></article>
           <article id="sdra" class="publication-card">
             <div class="publication-figure is-static"><img srcset="assets/sdra-figure-architecture.webp 1x" loading="lazy" decoding="async" src="assets/sdra-figure-architecture.png" alt="SDRA two-agent reinforcement-learning architecture figure" width="1545" height="595"><span>SDRA system architecture</span></div>
@@ -614,7 +636,7 @@
       </div>
 
     </main>
-    <footer><p class="eyebrow">Academic Curriculum Vitae <span>|</span> Last updated: December 11, 2026</p>
+    <footer><p class="eyebrow">Academic Curriculum Vitae <span>|</span> Last updated: December 27, 2026</p>
         <p>© <span id="year"></span> Pengyi Xiao</p>
         <a href="#main-content">Back to top <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a>
     </footer>
