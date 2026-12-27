@@ -1,6 +1,8 @@
 #skills{container-type:inline-size}
 .skill-tree{
   position:relative;isolation:isolate;margin-top:-24px;
+  display:grid;grid-template-columns:minmax(0,1fr);
+  --inset:26px;--dot-gap:13px;--stem:18px;--stacked:0;
   --branch:color-mix(in srgb,var(--purple) 70%,var(--paper));
   --twig:color-mix(in srgb,var(--purple) 56%,var(--paper));
 }
@@ -17,12 +19,12 @@
 .skill-links circle{fill:var(--purple)}
 .skill-links:has(.lit) path:not(.lit){opacity:.48}
 .skill-tree :is(h3,h4).lit{color:var(--purple)}
-.skill-root{text-align:center}
+.skill-root{grid-area:1/1;align-self:start;text-align:center}
 .skill-root h3{font-size:25px;letter-spacing:-.025em;color:var(--deep)}
 .skill-world{display:block;width:145px;height:94px;stroke-width:1.55;margin:0 auto}
 .skill-core{position:relative;margin-top:4px}
 .skill-core ul{display:flex;justify-content:center;gap:146px}
-.skill-core li{position:relative;width:calc(50% - 73px);font-weight:700;font-size:18px;color:var(--deep)}
+.skill-core li{position:relative;width:80px;font-weight:700;font-size:18px;color:var(--deep)}
 .skill-joint,.skill-core li:before,.skill-set :is(h3,h4,li):before{
   content:"";box-sizing:border-box;position:absolute;top:50%;left:0;
   width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);
@@ -30,68 +32,80 @@
 }
 .skill-joint{left:50%;width:16px;height:16px;border-width:4px;box-shadow:0 0 0 5px var(--wash)}
 .skill-root .skill-joint{background:var(--purple);width:18px;height:18px;z-index:1}
-.skill-crown,.skill-groups,.skill-foundations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.skill-crown{margin-top:-10px}
-.skill-side,.skill-set{min-width:0}
+/* Shared skills flank the root. On a phone they sit just below it. */
+.skill-foundations{
+  grid-area:1/1;align-self:start;margin-top:56px;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));column-gap:51%;pointer-events:none;
+}
+.skill-foundations .skill-set{pointer-events:auto}
+.skill-set h3{font-size:18px;color:var(--deep)}
+.skill-set h3 svg{width:20px;height:20px;stroke:currentColor;fill:none;vertical-align:-3px;stroke-linejoin:round;stroke-linecap:round}
+.skill-set small{font-size:.94em;display:block;text-wrap:balance}
+
+/* The three domains share rows so wrapped labels keep their branches aligned. */
+.skill-crown{grid-area:2/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:17px;margin:101px 2px 0}
+.skill-side{display:grid;grid-template-rows:subgrid;grid-row:span 3}
 .skill-domain{
   position:relative;display:flex;flex-direction:column;align-items:center;
-  font-size:20px;color:var(--deep);line-height:1.22;text-align:center;text-wrap:balance;
-  padding-bottom:18px;
+  font-size:20px;color:var(--deep);line-height:1.22;text-align:center;
+  text-wrap:balance;letter-spacing:-.02em;padding-top:11px;
 }
-.skill-domain .skill-joint{top:100%}
-.skill-scene{width:92px;height:58px;margin:0 auto 4px}
-.skill-groups{margin-top:54px;column-gap:22px;padding-right:36px}
-.skill-side:last-child .skill-groups{padding-left:36px;padding-right:0}
-.skill-set h4,.skill-set h3{position:relative;margin:0;font-size:17.5px;font-weight:700;line-height:1.28;text-wrap:balance}
-.skill-set h3{color:var(--deep);font-size:19px}
-.skill-set h3 svg{width:20px;height:20px;stroke:currentColor;fill:none;vertical-align:-3px;stroke-linejoin:round;stroke-linecap:round}
-.skill-set :is(h3,h4,li),.skill-core li{padding-left:14px;text-align:left;position:relative}
+.skill-domain .skill-joint{top:0}
+.skill-scene{width:98px;height:62px;margin:0 auto 2px}
+.skill-groups{display:grid;grid-template-rows:subgrid;grid-row:span 2;margin:23px 0 0 var(--inset)}
+.skill-groups .skill-set+.skill-set{margin-top:20px}
+.skill-set h4{font-size:17px;margin:0}
+.skill-set :is(h3,h4){line-height:1.28;font-weight:700;text-wrap:balance}
+.skill-set :is(h3,h4,li),.skill-core li{padding-left:var(--dot-gap);text-align:left;position:relative}
 .skill-set :is(h3,h4):before{background:var(--purple);box-shadow:0 0 0 3px var(--wash);width:11px;height:11px}
-.skill-set li{font-size:16px;line-height:1.25;color:var(--secondary);margin:12px 0 0 22px}
-.skill-set small{font-size:.94em}
+.skill-set li{font-size:16px;line-height:1.25;color:var(--secondary);margin:10px 0 0 20px;text-wrap:pretty}
 .skill-set li:before{width:8px;height:8px;border-width:1.6px}
-.skill-side:first-child .skill-set :is(h3,h4,li),.skill-foundations .skill-set:first-child :is(h3,li),.skill-core li:first-child{
-  text-align:right;padding-right:14px;padding-left:0;
+.skill-foundations .skill-set:first-child :is(h3,li),.skill-core li:first-child{
+  text-align:right;padding-right:var(--dot-gap);padding-left:0;
 }
-.skill-side:first-child .skill-set li,.skill-foundations .skill-set:first-child li{margin-left:0;margin-right:22px}
-.skill-side:first-child .skill-set :is(h3,h4,li):before,.skill-foundations .skill-set:first-child :is(h3,li):before,.skill-core li:first-child:before{left:100%}
-.skill-foundations{column-gap:200px;margin-top:36px}
+.skill-foundations .skill-set:first-child li{margin-left:0;margin-right:20px}
+.skill-foundations .skill-set:first-child :is(h3,li):before,.skill-core li:first-child:before{left:100%}
 .skill-set .lit,.skill-core .lit{color:var(--deep)}
 .skill-set li.lit:before,.skill-core li.lit:before{background:var(--purple);box-shadow:0 0 0 4px var(--wash)}
+
 @container (max-width:770px){
- .skill-domain{font-size:18px}
- .skill-groups{column-gap:16px;padding-right:24px}
- .skill-side:last-child .skill-groups{padding-left:24px}
- .skill-set h4{font-size:16px}
- .skill-set li{font-size:15px}
- .skill-foundations{column-gap:144px}
+ .skill-tree{--inset:17px;--stem:12px;--dot-gap:10px}
+ .skill-domain{font-size:17px}
+ .skill-core ul{gap:96px}
+ .skill-core li{font-size:15.5px;width:65px}
+ .skill-set h4,.skill-set h3{font-size:16px}
+ .skill-set li{font-size:14.5px;margin-left:14px}
+ .skill-foundations .skill-set:first-child li{margin-right:14px}
+ .skill-foundations h3 svg{display:none}
+ .skill-foundations{margin-top:60px;column-gap:50%}
+ .skill-crown{margin-top:88px;column-gap:14px}
+ .skill-set small{font-size:13.5px}
 }
-@container (max-width:635px){
- .skill-tree{margin-top:-12px}
+@container (min-width:601px) and (max-width:715px){
+ .skill-domain{font-size:16px}
+ .skill-set h4{font-size:15.5px}
+ .skill-side .skill-set li{margin-left:12px}
+}
+@container (max-width:600px){
+ .skill-tree{margin-top:-12px;--inset:0;--stem:8px;--stacked:1}
  .skill-world{width:120px;height:78px}
  .skill-root h3{font-size:22px}
- .skill-core ul{gap:92px}
- .skill-core li{font-size:16px;width:calc(50% - 46px)}
- .skill-crown{margin-top:8px}
- .skill-scene{width:82px;height:52px}
- .skill-domain{font-size:17px;padding-bottom:16px;max-width:7.8em;margin:0 auto;justify-content:end}
- .skill-side{display:grid;grid-row:span 3;grid-template-rows:subgrid}
- .skill-groups{grid-template-columns:1fr;grid-row:span 2;grid-template-rows:subgrid;margin-top:37px;padding-right:20px}
- .skill-side:last-child .skill-groups{padding-left:20px}
- .skill-set+.skill-set{margin-top:30px}
- .skill-set h4,.skill-set h3{font-size:16px}
- .skill-set li{font-size:15px;text-wrap:balance;margin-left:16px;margin-top:10px}
- .skill-side:first-child .skill-set li,.skill-foundations .skill-set:first-child li{margin-right:16px}
- .skill-foundations{column-gap:40px;margin-top:38px}
- .skill-foundations .skill-set{margin-top:0}
- .skill-foundations h3 svg{display:none}
- .skill-set small{display:block;text-wrap:balance}
-}
-
-@container (max-width:325px){
- .skill-crown li,.skill-foundations li{font-size:14px}
- .skill-set :is(h3,h4,li){padding-left:10px}
- .skill-side:first-child .skill-set :is(h4,li),.skill-foundations .skill-set:first-child :is(h3,li){padding-right:10px;padding-left:0}
- .skill-set li{margin-left:12px}
- .skill-side:first-child .skill-set li,.skill-foundations .skill-set:first-child li{margin-right:12px}
+ .skill-core ul{gap:90px}
+ .skill-core li{font-size:16px}
+ .skill-foundations{margin-top:181px;column-gap:42px}
+ .skill-crown{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;margin:19px 0 0;row-gap:20px}
+ .skill-domain{font-size:17px;max-width:8.2em;margin:auto;padding-top:9px}
+ .skill-side:not(:last-child) .skill-domain{padding:0 0 15px}
+ .skill-side:not(:last-child) .skill-domain .skill-joint{top:100%}
+ .skill-scene{width:80px;height:50px;margin-bottom:5px}
+ .skill-groups{margin-top:32px}
+ .skill-groups .skill-set+.skill-set{margin-top:1px}
+ .skill-side:last-child{grid-column:1/-1;grid-row:span 1;margin-top:16px;display:block}
+ .skill-side:last-child .skill-groups{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;margin:25px 7px 0;column-gap:22px}
+ .skill-side:last-child .skill-set+.skill-set{margin-top:0}
+ .skill-side:last-child h4{min-height:2.56em;display:flex;align-items:center}
+ .skill-side:last-child .skill-set:last-child h4{justify-content:flex-end}
+ .skill-side:first-child :is(h4,li),.skill-side:last-child .skill-set:last-child :is(h4,li){text-align:right;padding-right:var(--dot-gap);padding-left:0}
+ .skill-side:first-child :is(h4,li):before,.skill-side:last-child .skill-set:last-child :is(h4,li):before{left:100%}
+ .skill-side:first-child li,.skill-side:last-child .skill-set:last-child li{margin-inline:0 14px}
 }

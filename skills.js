@@ -50,37 +50,56 @@
       const [x,y] = joint(leaf);
       links.set(leaf,[path(`M${root} L${x},${y}`),leaf]);
     }
-    const domains = tree.querySelectorAll('.skill-side');
+    const domains = [...tree.querySelectorAll('.skill-side')];
     const supports = tree.querySelectorAll('.skill-foundations .skill-set');
-    const branchY = joint(domains[0].querySelector('.skill-joint'))[1] - 38;
-    const baseY = joint(supports[0].querySelector('h3'))[1] - 38;
-    const upper = path(`M${root} V${branchY}`,'trunk');
-    const lower = path(`M${mid},${branchY} V${baseY}`,'trunk');
-    for (const side of domains) {
-      const heading = side.querySelector('h3');
-      const anchor = joint(heading.querySelector('.skill-joint'));
-      const branch = [upper, arm([mid,branchY],anchor),heading];
-      links.set(heading, branch);
-      let start = anchor;
-      const groups = side.querySelector('.skill-groups');
-      const stacked = groups.firstElementChild.offsetTop !== groups.lastElementChild.offsetTop;
-      for (const group of groups.children) {
-        const title = group.querySelector('h4');
-        const end = joint(title);
-        const stem = fork(start,end);
-        const route = [...branch,stem,title];
-        links.set(title,route);
-        leaves(group,route);
-        if (stacked) {start = end;branch.push(stem)}
-      }
-    }
+    const layout = getComputedStyle(tree);
+    const stack = layout.getPropertyValue('--stacked').trim() === '1';
+    const inset = parseFloat(layout.getPropertyValue('--stem'));
+    const supportY = root[1]+22;
+    const upper = path(`M${root} V${supportY}`,'trunk');
     for (const group of supports) {
       const title = group.querySelector('h3');
-      const route = [upper, lower, arm([mid,baseY],joint(title)),title];
+      const [x,y] = joint(title);
+      const sign = x < mid ? 1 : -1;
+      const edge = stack ? arm([mid,supportY],[x,y]) : path(
+        `M${mid},${supportY} C${mid-sign*60},${supportY+15} ${x+sign*25},${supportY+14} ${x+sign*25},${supportY-24} S${x+sign*30},${y} ${x},${y}`);
+      const route = [upper,edge,title];
       links.set(title,route);
       leaves(group,route);
     }
-    for (const y of [branchY,baseY]) {
+    const branchY = joint(domains[0].querySelector('.skill-joint'))[1] - (stack?36:65);
+    const lower = path(`M${mid},${supportY} V${branchY}`,'trunk');
+    for (let i=0; i<domains.length; ++i) {
+      const side = domains[i];
+      const heading = side.querySelector('h3');
+      const anchor = joint(heading.querySelector('.skill-joint'));
+      const split = stack && i===domains.length-1;
+      const connection = stack ? arm([mid,branchY],anchor) : fork([mid,branchY],anchor);
+      const branch = [upper,lower,connection,heading];
+      links.set(heading,[...branch]);
+      const groups = side.querySelector('.skill-groups').children;
+      const [x,y] = anchor;
+      const [firstX,firstY] = joint(groups[0].querySelector('h4'));
+      const stemX = firstX + (stack && i===0 ? inset : -inset);
+      const stemY = firstY - 21;
+      // Branch from the same stem so hovering a leaf lights only its own group.
+      if (!split) {
+        const bend = stack ? fork(anchor,[stemX,stemY]) :
+          path(`M${x},${y} C${x+(stemX-x)*.55},${y} ${stemX},${y} ${stemX},${y+46} V${stemY}`);
+        branch.push(bend);
+      }
+      for (const group of groups) {
+        const title = group.querySelector('h4');
+        const [u,v] = joint(title);
+        const edge = split
+          ? path(`M${x},${y} C${x+(u-x)*.55},${y} ${u},${y} ${u},${y+46} V${v}`)
+          : path(`M${stemX},${stemY} V${v-inset} Q${stemX},${v} ${u},${v}`);
+        const route = [...branch,edge,title];
+        links.set(title,route);
+        leaves(group,route);
+      }
+    }
+    for (const y of [supportY,branchY]) {
       const dot = document.createElementNS(svgNS,'circle');
       dot.setAttribute('cx', mid);
       dot.setAttribute('cy', y);
